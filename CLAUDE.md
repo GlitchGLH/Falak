@@ -36,12 +36,3 @@ commands, decision history and current state.
   it in a Falak window too.
 - **Do not implement the rejected proposals 3 and 4** (see
   `CLAUDE_HANDOVER.md`, "Rejected by the owner").
-
-## Temporary rule
-
-- **`Falak-1.0.0-release` must never be modified** (no writing, moving,
-  extracting into it, rebuilding or overwriting), and may be **read only with
-  the owner's explicit permission**: a Microsoft false-positive review on the
-  hashes of its files is pending. Both copies:
-  - `C:\Users\Glitch\Desktop\Falak-1.0.0-release`
-  - `C:\Users\Glitch\Desktop\Falak with Claude Code\Falak-1.0.0-release`

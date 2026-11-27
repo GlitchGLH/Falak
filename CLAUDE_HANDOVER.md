@@ -79,6 +79,9 @@ section wins over anything older below it. Arabic is quoted character for charac
   read only with the owner's explicit permission:
   - `C:\Users\Glitch\Desktop\Falak-1.0.0-release`
   - `C:\Users\Glitch\Desktop\Falak with Claude Code\Falak-1.0.0-release`
+- **2026-11-27:** both `Falak-1.0.0-release` folders above no longer exist, and the
+  temporary rule that protected them was retired from `CLAUDE.md` by the owner's decision.
+  The older notes about them below are kept as history.
 
 ### New features, phase 1 (2026-11-15; version stays 1.0.1)
 - `2c8bf1c` "1.0.1: compressing several files saves them in a dated folder": when two or more
