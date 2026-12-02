@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falak — free file conversion wheel for Windows</title>
+<meta name="description" content="Falak: a free radial file-conversion wheel for Windows. Drag a file, press Shift, and drop it on a format. Images, PDF, video, audio, subtitles and archives. Works offline, in English and Arabic.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="UncleGlitch">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181f" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://glitchglh.github.io/Falak/">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falak">
+<meta property="og:title" content="Falak — free file conversion wheel for Windows">
+<meta property="og:description" content="Falak: a free radial file-conversion wheel for Windows. Drag a file, press Shift, and drop it on a format. Images, PDF, video, audio, subtitles and archives. Works offline, in English and Arabic.">
+<meta property="og:url" content="https://glitchglh.github.io/Falak/">
+<meta property="og:image" content="https://glitchglh.github.io/Falak/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Falak: the app icon, its name and the format wheel with MP3 highlighted">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Falak — free file conversion wheel for Windows">
+<meta name="twitter:description" content="Falak: a free radial file-conversion wheel for Windows. Drag a file, press Shift, and drop it on a format. Images, PDF, video, audio, subtitles and archives. Works offline, in English and Arabic.">
+<meta name="twitter:image" content="https://glitchglh.github.io/Falak/social-preview.png">
+<meta name="twitter:image:alt" content="Falak: the app icon, its name and the format wheel with MP3 highlighted">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Falak",
+  "description": "Falak: a free radial file-conversion wheel for Windows. Drag a file, press Shift, and drop it on a format. Images, PDF, video, audio, subtitles and archives. Works offline, in English and Arabic.",
+  "url": "https://glitchglh.github.io/Falak/",
+  "downloadUrl": "https://github.com/GlitchGLH/Falak/releases/latest",
+  "image": "https://glitchglh.github.io/Falak/social-preview.png",
+  "screenshot": "https://glitchglh.github.io/Falak/wheel-light.png",
+  "softwareVersion": "2.0.0",
+  "operatingSystem": "Windows",
+  "applicationCategory": "UtilitiesApplication",
+  "inLanguage": ["en", "ar"],
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "license": "https://github.com/GlitchGLH/Falak/blob/main/LICENSE",
+  "codeRepository": "https://github.com/GlitchGLH/Falak",
+  "author": {"@type": "Person", "name": "UncleGlitch", "url": "https://github.com/GlitchGLH"}
+}
+</script>
+
+<style>
+:root {
+  --bg: #f5f6fa; --card: #ffffff; --text: #1d1d1f; --muted: #5a5a63;
+  --line: #e2e4ea; --accent: #007aff; --accent-text: #ffffff; --code: #eef0f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181f; --card: #1f222b; --text: #f6f6f8; --muted: #b4b6c0;
+    --line: #2f333e; --accent: #0a84ff; --accent-text: #ffffff; --code: #2a2e39;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+code { background: var(--code); border-radius: 5px; padding: 0.1em 0.35em; font-size: 0.92em; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+nav { position: sticky; top: 0; z-index: 2; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 18px; height: 56px; }
+nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; font-size: 19px; }
+nav .brand img { width: 30px; height: 30px; }
+nav .links { margin-inline-start: auto; display: flex; gap: 18px; font-size: 15px; }
+nav .links a { text-decoration: none; }
+
+header.hero { text-align: center; padding: 56px 0 26px; }
+.hero .icon { width: 96px; height: 96px; margin: 0 auto 14px; }
+.hero h1 { font-size: 54px; line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.5px; }
+.hero .lead { font-size: 20px; max-width: 760px; margin: 0 auto 12px; }
+.hero .inspired { color: var(--muted); font-size: 15.5px; max-width: 760px; margin: 0 auto 26px; }
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 18px; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--accent-text); box-shadow: 0 6px 20px rgba(0, 122, 255, 0.28); }
+.btn.secondary { border: 1.5px solid var(--line); color: var(--text); background: var(--card); }
+.btn:hover { filter: brightness(1.06); }
+.small { color: var(--muted); font-size: 14.5px; margin-top: 14px; }
+
+.demo { margin: 30px auto 10px; max-width: 960px; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0; }
+.shot { margin: 22px auto; max-width: 620px; }
+
+section { padding: 34px 0 6px; }
+section h2 { font-size: 30px; margin: 0 0 14px; }
+table { border-collapse: collapse; width: 100%; background: var(--card); border-radius: 12px; overflow: hidden; font-size: 16px; }
+th, td { text-align: start; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+ul, ol { padding-inline-start: 1.3em; }
+li { margin: 6px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+
+.lang-split { border: 0; border-top: 1px solid var(--line); margin: 50px 0 0; }
+[lang="ar"] { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Geeza Pro", Arial, sans-serif; }
+#ar .hero h1, #ar section h2 { letter-spacing: 0; }
+.pending { outline: 2px dashed #ff9500; outline-offset: 2px; }
+
+footer { margin-top: 50px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; text-align: center; }
+footer p { margin: 4px 0; }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 42px; }
+  .hero .lead { font-size: 18px; }
+  .pair { grid-template-columns: 1fr; }
+  nav .links { gap: 12px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon-192.png" width="30" height="30" alt="">Falak</a>
+    <div class="links">
+      <a href="#download">Download</a>
+      <a href="https://github.com/GlitchGLH/Falak">GitHub</a>
+      <a href="#ar" lang="ar" dir="rtl">فلك بالعربية</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- ===================== English ===================== -->
+<div id="top" class="wrap">
+  <header class="hero">
+    <img class="icon" src="icon-192.png" width="96" height="96" alt="Falak icon">
+    <h1>Falak</h1>
+    <p class="lead"><strong>Falak</strong> is a file conversion wheel. Drag a file (or several), press <strong>Shift</strong>
+      while dragging, and drop it on the format you want — a new file is saved next
+      to the original, which is never changed.</p>
+    <p class="inspired">A free Windows alternative inspired by Tangerine for macOS. Falak is not affiliated with Leap Studio.</p>
+    <div class="buttons" id="download">
+      <a class="btn primary" href="https://github.com/GlitchGLH/Falak/releases/latest">Download the latest release</a>
+      <a class="btn secondary" href="https://github.com/GlitchGLH/Falak">View on GitHub</a>
+    </div>
+    <p class="small"><a href="https://www.virustotal.com/gui/file/9d5cf981a0d7b7373801483aed4552f18541f3d087bd04a567a3a7f15707df36">VirusTotal scan of the 2.0.0 installer</a></p>
+  </header>
+
+  <img class="demo" src="demo-en.gif" width="960" height="624" fetchpriority="high"
+       alt="Falak demo: a video file is dragged, Shift opens the wheel, the file is dropped on MP3, and the progress window finishes">
+
+  <div class="pair">
+    <picture>
+      <source srcset="wheel-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="wheel-light.png" width="720" height="720" loading="lazy" alt="The wheel">
+    </picture>
+    <picture>
+      <source srcset="tools-wheel-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="tools-wheel-light.png" width="720" height="720" loading="lazy" alt="The tools wheel">
+    </picture>
+  </div>
+
+  <section id="formats">
+    <h2>Supported formats</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Formats</th></tr></thead>
+      <tbody>
+        <tr><td>Images</td><td>JPG, PNG, WEBP, AVIF, HEIC, TIFF, BMP, GIF, ICO, SVG, camera RAW</td></tr>
+        <tr><td>PDF</td><td>PDF</td></tr>
+        <tr><td>Word / Excel / PowerPoint</td><td>with Microsoft Office or LibreOffice</td></tr>
+        <tr><td>Video</td><td>MP4, MOV, MKV, WEBM, AVI, WMV, GIF</td></tr>
+        <tr><td>Audio</td><td>MP3, M4A, WAV, FLAC, OGG, OPUS, WMA, AIFF</td></tr>
+        <tr><td>Subtitles</td><td>SRT, VTT, ASS, SSA</td></tr>
+        <tr><td>Text files</td><td>TXT to PDF, DOCX, RTF, HTML, JPG, PNG, SRT, VTT</td></tr>
+        <tr><td>Archives</td><td>ZIP, 7Z, RAR, TAR, GZIP; a ZIP, RAR or 7Z that holds only images converts to PDF</td></tr>
+      </tbody>
+    </table>
+    <p>An archive of images becomes one PDF with one image per page, in natural
+      order (2 before 10), next to the archive. Files such as <code>Thumbs.db</code> and
+      <code>desktop.ini</code> inside it are ignored.</p>
+  </section>
+
+  <section id="tools">
+    <h2>Tools</h2>
+    <p>Press <strong>Alt</strong>, <strong>Ctrl</strong> or <strong>Tab</strong> while the wheel is showing to switch
+      between formats and tools. A tool that doesn't fit the dragged files is shown
+      disabled, never hidden.</p>
+    <ul>
+      <li><strong>Video:</strong> COMPRESS, TRIM, METADATA, MUTE, SPEED, SNAPSHOT, SPLIT, CROP</li>
+      <li><strong>Images:</strong> COMPRESS, METADATA, ROTATE, RESIZE 50%, WHITE BG, BLACK BG
+        (transparent images), MERGE PDF (two or more images)</li>
+      <li><strong>Audio:</strong> COMPRESS, METADATA, NORMALIZE, VISUALIZE, CHANNELS</li>
+      <li><strong>PDF:</strong> COMPRESS, ROTATE, SPLIT, MERGE (two or more PDFs)</li>
+      <li><strong>Archives:</strong> EXTRACT</li>
+    </ul>
+    <p><strong>Compressing several files</strong> at once saves the copies in a new folder named
+      after the date and time, such as <code>Compressed 2026-11-15 05-30</code>, next to the
+      originals. Each copy keeps its original name. One file is saved next to the
+      original as before.</p>
+    <p><strong>Messages and questions</strong> appear in Falak's own window, in its style and
+      language, instead of Windows message boxes. Press Ctrl+C to copy a message.</p>
+    <div class="pair">
+      <picture>
+        <source srcset="compress-dialog-en-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="compress-dialog-en-light.png" width="1016" height="928" loading="lazy" alt="The Compress dialog in English">
+      </picture>
+      <picture>
+        <source srcset="progress-en-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="progress-en-light.png" width="1102" height="506" loading="lazy" alt="The progress window in English">
+      </picture>
+    </div>
+  </section>
+
+  <section id="video-windows">
+    <h2>Video windows</h2>
+    <p>TRIM, SNAPSHOT, SPLIT, SPEED and CROP open a window with a preview of the
+      video. They work on one video at a time (with several videos dragged they are
+      disabled). The preview is silent; the saved files keep their sound. Press
+      Enter to run, or Esc to close.</p>
+    <ul>
+      <li><strong>Trim Video:</strong> drag the two ends to keep a part of the video. The cut is
+        exact to the frame. Saved as <code>&lt;name&gt;-trimmed</code>.</li>
+      <li><strong>Video Snapshots:</strong> move to any frame (the Left and Right keys step one
+        frame) and save it as a PNG picture, <code>&lt;name&gt;-snapshot.png</code>. The window
+        stays open for more snapshots.</li>
+      <li><strong>Split Video:</strong> add split points on the timeline, drag them, or remove
+        them with their ×. Every point starts a new part, cut exactly at that
+        frame. The parts are saved in a new folder, <code>&lt;name&gt; - parts</code>.</li>
+      <li><strong>Change Video Speed:</strong> choose a speed from 0.25× to 4× while the preview
+        plays at that speed. The sound keeps its natural pitch. Saved as
+        <code>&lt;name&gt;-0.5x</code> (with the speed you chose).
+        <ul>
+          <li><strong>Smooth slow motion</strong> (0.25×, 0.5× and 0.75×): creates new frames in
+            between instead of repeating frames, so slow motion looks smooth. It
+            takes much longer to process.</li>
+        </ul>
+      </li>
+      <li><strong>Crop Video:</strong> drag the crop rectangle or its handles over the picture,
+        choose a shape (Free, 1:1, 16:9, 9:16, 4:3, 3:4) or type the width and
+        height in pixels. Saved as <code>&lt;name&gt;-cropped</code>.</li>
+    </ul>
+    <p>A finished file never replaces an existing one: <code> (1)</code>, <code> (2)</code> … is added to
+      the name.</p>
+    <div class="pair">
+      <picture>
+        <source srcset="trim-en-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="trim-en-light.png" width="1240" height="1300" loading="lazy" alt="The Trim Video window in English">
+      </picture>
+      <picture>
+        <source srcset="split-en-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="split-en-light.png" width="1240" height="1380" loading="lazy" alt="The Split Video window in English">
+      </picture>
+      <picture>
+        <source srcset="speed-en-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="speed-en-light.png" width="1240" height="1320" loading="lazy" alt="The Change Video Speed window with Smooth slow motion in English">
+      </picture>
+      <picture>
+        <source srcset="crop-en-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="crop-en-light.png" width="1240" height="1308" loading="lazy" alt="The Crop Video window in English">
+      </picture>
+    </div>
+    <picture class="shot">
+      <source srcset="snapshots-en-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="snapshots-en-light.png" width="1240" height="1236" loading="lazy" alt="The Video Snapshots window in English">
+    </picture>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <ol>
+      <li>Download <code>FalakSetup-2.0.0.exe</code> from the
+        <a href="https://github.com/GlitchGLH/Falak/releases/latest">releases page</a>.</li>
+      <li>Run it — no administrator rights needed; Falak installs for your user only
+        (<code>%LOCALAPPDATA%\Programs\Falak</code>, or a folder you choose).</li>
+      <li>The Falak icon appears next to the clock. Drag a file and press Shift.</li>
+    </ol>
+    <p>A portable version that needs no installation is attached to the release too.</p>
+    <p><a href="https://www.virustotal.com/gui/file/9d5cf981a0d7b7373801483aed4552f18541f3d087bd04a567a3a7f15707df36">VirusTotal scan of the 2.0.0 installer</a></p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/GlitchGLH/Falak/releases/latest">Download the latest release</a>
+    </div>
+  </section>
+
+  <section id="smartscreen">
+    <h2>SmartScreen</h2>
+    <p>The first run may show a Windows SmartScreen warning because the installer is
+      not digitally signed (a code-signing certificate costs money every year).
+      Click <strong>More info</strong>, then <strong>Run anyway</strong>. Everything Falak does happens on
+      your computer — see Privacy below.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p>Everything happens on your computer. The only network access is the one-time
+      download of the free conversion engines when you first use a format that
+      needs one: FFmpeg, PDFium, qpdf and resvg, downloaded from their GitHub
+      release pages. Falak always fetches the same fixed releases (FFmpeg 9.0.2 by
+      gyan.dev, PDFium chromium/8138, qpdf 12.3.2, resvg 0.49.0) and checks each
+      download against its SHA-256 before using it. No telemetry, no analytics, no
+      uploads.</p>
+  </section>
+
+  <section id="license">
+    <h2>License</h2>
+    <p>MIT — see <a href="https://github.com/GlitchGLH/Falak/blob/main/LICENSE">LICENSE</a>.</p>
+  </section>
+
+  <p class="small">Designed and directed by UncleGlitch, built with AI assistance.<br>
+    By UncleGlitch (GitHub: <a href="https://github.com/GlitchGLH">@GlitchGLH</a>)</p>
+</div>
+
+<hr class="lang-split">
+
+<!-- ===================== Arabic =====================
+     Only Arabic text already approved in README.md. Every element marked
+     class="pending" (data-ar-pending="…") still shows its English text and
+     waits for the owner's approved Arabic. -->
+<div id="ar" class="wrap" lang="ar" dir="rtl">
+  <header class="hero">
+    <img class="icon" src="icon-192.png" width="96" height="96" alt="Falak icon" lang="en">
+    <h1>فلك بالعربية</h1>
+    <p>صمّمه وأشرف عليه UncleGlitch، وبُني بمساعدة الذكاء الاصطناعي.</p>
+    <p class="lead"><strong>فلك</strong> عجلة تحويل الملفات: اسحب ملفًا أو عدة ملفات، اضغط <strong>Shift</strong> أثناء
+      السحب، ثم أفلت على الصيغة التي تريدها — تُحفظ نسخة جديدة بجانب الملف الأصلي
+      ولا يتغير الأصل.</p>
+    <p class="small" dir="ltr">By UncleGlitch (GitHub: <a href="https://github.com/GlitchGLH">@GlitchGLH</a>)</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/GlitchGLH/Falak/releases/latest">تحميل أحدث إصدار</a>
+      <a class="btn secondary pending" data-ar-pending="AR-1" href="https://github.com/GlitchGLH/Falak" lang="en" dir="ltr">View on GitHub</a>
+    </div>
+    <p class="small"><a href="https://www.virustotal.com/gui/file/9d5cf981a0d7b7373801483aed4552f18541f3d087bd04a567a3a7f15707df36">نتيجة فحص VirusTotal لمثبّت الإصدار 2.0.0</a></p>
+  </header>
+
+  <img class="demo" src="demo-ar.gif" width="960" height="624" loading="lazy" lang="en"
+       alt="Falak demo in Arabic: a video file is dragged, Shift opens the wheel, the file is dropped on MP3, and the progress window finishes">
+
+  <section>
+    <h2>الصيغ المدعومة</h2>
+    <table>
+      <thead><tr><th>الفئة</th><th>الصيغ</th></tr></thead>
+      <tbody>
+        <tr><td>الصور</td><td>JPG, PNG, WEBP, AVIF, HEIC, TIFF, BMP, GIF, ICO, SVG، وملفات RAW من الكاميرات</td></tr>
+        <tr><td>PDF</td><td>PDF</td></tr>
+        <tr><td>Word / Excel / PowerPoint</td><td>مع Microsoft Office أو LibreOffice</td></tr>
+        <tr><td>الفيديو</td><td>MP4, MOV, MKV, WEBM, AVI, WMV, GIF</td></tr>
+        <tr><td>الصوت</td><td>MP3, M4A, WAV, FLAC, OGG, OPUS, WMA, AIFF</td></tr>
+        <tr><td>الترجمات</td><td>SRT, VTT, ASS, SSA</td></tr>
+        <tr><td>الملفات النصية</td><td>TXT إلى PDF وDOCX وRTF وHTML وJPG وPNG وSRT وVTT</td></tr>
+        <tr><td>الأرشيف</td><td>ZIP و7Z وRAR وTAR وGZIP؛ وملف ZIP أو RAR أو 7Z يحتوي صورًا فقط يتحوّل إلى PDF</td></tr>
+      </tbody>
+    </table>
+    <p>يتحوّل أرشيف الصور إلى ملف PDF واحد بجانب الأرشيف، كل صورة في صفحة، بترتيب طبيعي (2 قبل 10). وتُتجاهل الملفات المرافقة مثل <code>Thumbs.db</code> و<code>desktop.ini</code>.</p>
+  </section>
+
+  <section>
+    <h2>الأدوات</h2>
+    <p>اضغط <strong>Alt</strong> أو <strong>Ctrl</strong> أو <strong>Tab</strong> والعجلة ظاهرة للتبديل بين الصيغ والأدوات. الأداة التي لا تناسب الملفات المسحوبة تظهر معطّلة ولا تُخفى.</p>
+    <ul>
+      <li><strong>الفيديو:</strong> COMPRESS, TRIM, METADATA, MUTE, SPEED, SNAPSHOT, SPLIT, CROP</li>
+      <li><strong>الصور:</strong> COMPRESS, METADATA, ROTATE, RESIZE 50%, WHITE BG, BLACK BG
+        (الصور الشفافة)، MERGE PDF (صورتان أو أكثر)</li>
+      <li><strong>الصوت:</strong> COMPRESS, METADATA, NORMALIZE, VISUALIZE, CHANNELS</li>
+      <li><strong>PDF:</strong> COMPRESS, ROTATE, SPLIT, MERGE (ملفا PDF أو أكثر)</li>
+      <li><strong>الأرشيف:</strong> EXTRACT</li>
+    </ul>
+    <p><strong>ضغط عدة ملفات</strong> معًا يحفظ النسخ في مجلد جديد يحمل التاريخ والوقت، مثل <code>Compressed 2026-11-15 05-30</code>، بجانب الملفات الأصلية، وتحتفظ كل نسخة باسمها الأصلي. أما الملف الواحد فيُحفظ بجانب أصله كما كان.</p>
+    <p><strong>الرسائل والأسئلة</strong> تظهر في نافذة «فلك» نفسها، بأسلوبه ولغته، بدل نوافذ رسائل ويندوز. اضغط Ctrl+C لنسخ الرسالة.</p>
+    <div class="pair">
+      <picture>
+        <source srcset="compress-dialog-ar-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="compress-dialog-ar-light.png" width="1016" height="928" loading="lazy" lang="en" alt="The Compress dialog in Arabic">
+      </picture>
+      <picture>
+        <source srcset="progress-ar-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="progress-ar-light.png" width="1102" height="506" loading="lazy" lang="en" alt="The progress window in Arabic">
+      </picture>
+    </div>
+  </section>
+
+  <section>
+    <h2>نوافذ الفيديو</h2>
+    <p>تفتح أدوات TRIM وSNAPSHOT وSPLIT وSPEED وCROP نافذة فيها معاينة للفيديو. تعمل على فيديو واحد في كل مرة، وتظهر معطّلة عند سحب عدة فيديوهات. المعاينة بلا صوت، والملفات المحفوظة تحتفظ بصوتها. اضغط Enter للتنفيذ، أو Esc للإغلاق.</p>
+    <ul>
+      <li><strong>قص الفيديو:</strong> اسحب الطرفين لتحتفظ بجزء من الفيديو. القص دقيق حتى مستوى الإطار. يُحفظ باسم <code>&lt;الاسم&gt;-trimmed</code>.</li>
+      <li><strong>لقطات من الفيديو:</strong> انتقل إلى أي إطار (مفتاحا السهمين الأيمن والأيسر يتنقلان إطارًا واحدًا)، واحفظه صورة PNG باسم <code>&lt;الاسم&gt;-snapshot.png</code>. تبقى النافذة مفتوحة لالتقاط المزيد.</li>
+      <li><strong>تقسيم الفيديو:</strong> أضف نقاط تقسيم على الشريط الزمني، واسحبها، أو احذفها بعلامة × فوقها. كل نقطة تبدأ جزءًا جديدًا مقصوصًا عند ذلك الإطار بالضبط. تُحفظ الأجزاء في مجلد جديد باسم <code>&lt;الاسم&gt; - parts</code>.</li>
+      <li><strong>تغيير سرعة الفيديو:</strong> اختر سرعة من 0.25× إلى 4× بينما تعمل المعاينة بالسرعة نفسها. يحتفظ الصوت بطبقته الطبيعية. يُحفظ باسم <code>&lt;الاسم&gt;-0.5x</code>، بالسرعة التي اخترتها.
+        <ul>
+          <li><strong>حركة بطيئة ناعمة</strong> (0.25× و0.5× و0.75×): تُنشئ إطارات جديدة بين الإطارات بدل تكرارها، فتبدو الحركة البطيئة ناعمة. تستغرق المعالجة وقتًا أطول بكثير.</li>
+        </ul>
+      </li>
+      <li><strong>اقتصاص الفيديو:</strong> اسحب مستطيل الاقتصاص أو مقابضه فوق الصورة، واختر شكلًا (حرّة، 1:1، 16:9، 9:16، 4:3، 3:4)، أو اكتب العرض والارتفاع بالبكسل. يُحفظ باسم <code>&lt;الاسم&gt;-cropped</code>.</li>
+    </ul>
+    <p>لا يحل ملف ناتج محل ملف موجود أبدًا: يُضاف إلى الاسم <code> (1)</code> أو <code> (2)</code> وهكذا.</p>
+    <div class="pair">
+      <picture>
+        <source srcset="trim-ar-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="trim-ar-light.png" width="1240" height="1300" loading="lazy" lang="en" alt="The Trim Video window in Arabic">
+      </picture>
+      <picture>
+        <source srcset="split-ar-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="split-ar-light.png" width="1240" height="1380" loading="lazy" lang="en" alt="The Split Video window in Arabic">
+      </picture>
+      <picture>
+        <source srcset="speed-ar-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="speed-ar-light.png" width="1240" height="1320" loading="lazy" lang="en" alt="The Change Video Speed window with Smooth slow motion in Arabic">
+      </picture>
+      <picture>
+        <source srcset="crop-ar-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="crop-ar-light.png" width="1240" height="1308" loading="lazy" lang="en" alt="The Crop Video window in Arabic">
+      </picture>
+    </div>
+    <picture class="shot">
+      <source srcset="snapshots-ar-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="snapshots-ar-light.png" width="1240" height="1236" loading="lazy" lang="en" alt="The Video Snapshots window in Arabic">
+    </picture>
+  </section>
+
+  <section>
+    <h2>التثبيت</h2>
+    <ol>
+      <li>نزّل <code>FalakSetup-2.0.0.exe</code> من صفحة الإصدارات.</li>
+      <li>شغّله — لا يحتاج صلاحيات المسؤول، ويُثبَّت لحسابك فقط
+        (<code>%LOCALAPPDATA%\Programs\Falak</code>).</li>
+      <li>يظهر رمز «فلك» بجوار الساعة. اسحب ملفًا واضغط Shift.</li>
+    </ol>
+    <p>توجد أيضًا نسخة محمولة لا تحتاج تثبيتًا مرفقة بالإصدار.</p>
+    <p><a href="https://www.virustotal.com/gui/file/9d5cf981a0d7b7373801483aed4552f18541f3d087bd04a567a3a7f15707df36">نتيجة فحص VirusTotal لمثبّت الإصدار 2.0.0</a></p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/GlitchGLH/Falak/releases/latest">تحميل أحدث إصدار</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>SmartScreen</h2>
+    <p>قد يعرض ويندوز تحذير SmartScreen عند أول تشغيل لأن المثبِّت غير موقَّع رقميًا
+      (شهادة التوقيع الرقمي مدفوعة سنويًا). اضغط <strong>More info</strong> ثم <strong>Run anyway</strong>.
+      كل ما يفعله فلك يجري على جهازك — انظر «الخصوصية» أدناه.</p>
+  </section>
+
+  <section>
+    <h2>الخصوصية</h2>
+    <p>كل شيء يجري على جهازك. الاتصال بالإنترنت الوحيد هو تنزيل محركات التحويل
+      المجانية مرة واحدة عند أول استخدام للصيغ التي تحتاجها: FFmpeg وPDFium
+      وqpdf وresvg، من صفحات إصداراتها على GitHub. ويجلب «فلك» دائمًا الإصدارات الثابتة نفسها (FFmpeg 9.0.2 وPDFium chromium/8138 وqpdf 12.3.2 وresvg 0.49.0)، ويتحقق من بصمة SHA-256 لكل تنزيل قبل استخدامه. لا تتبّع ولا تحليلات ولا رفع
+      أي بيانات.</p>
+  </section>
+
+  <section>
+    <h2>الترخيص</h2>
+    <p>MIT — انظر <a href="https://github.com/GlitchGLH/Falak/blob/main/LICENSE">LICENSE</a>.</p>
+  </section>
+
+  <p class="small" dir="ltr" lang="en"><a href="#top">English</a></p>
+</div>
+</main>
+
+<footer lang="en" dir="ltr">
+  <div class="wrap">
+    <p><a href="https://github.com/GlitchGLH/Falak">github.com/GlitchGLH/Falak</a> ·
+      <a href="https://github.com/GlitchGLH/Falak/releases/latest">Download the latest release</a> ·
+      <a href="https://github.com/GlitchGLH/Falak/blob/main/LICENSE">MIT License</a></p>
+    <p>By UncleGlitch (GitHub: <a href="https://github.com/GlitchGLH">@GlitchGLH</a>)</p>
+  </div>
+</footer>
+
+</body>
+</html>
