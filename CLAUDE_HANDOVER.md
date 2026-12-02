@@ -484,7 +484,29 @@ updated once, before publishing.
   Proposed English: "... and archives (ZIP, 7Z, RAR, TAR, GZIP; a ZIP, RAR or 7Z that holds
   only images converts to PDF)." Waiting for the owner's Arabic.
 
-### GitHub page improvements (owner's tasks 1-5, 2026-12-02) - CURRENT, NOT PUSHED
+### Landing page published (owner's explicit approval, 2026-12-02) - CURRENT
+- `git push origin main` (plain, no force): `4a025fc..ee8644b`, fast-forward, the 7 commits
+  of "GitHub page improvements" below.
+- GitHub Pages enabled with the API (`POST repos/GlitchGLH/Falak/pages`, build type legacy,
+  source `main` + `/docs`, HTTPS enforced). First build `built` from `ee8644b`.
+  URL: https://glitchglh.github.io/Falak/
+- Verified live: the page is byte-identical to `docs/index.html`; all 12 images load in the
+  browser (none broken), the GIF is 960x624, no horizontal overflow; every URL on the page
+  answers 200 (curl -L): the 18 `docs/` screenshots (light + dark), `demo-en.gif`, `social-preview.png`,
+  `icon-192.png`, `sitemap.xml`; Download (`releases/latest` -> `releases/tag/v2.0.0`), the
+  repository, LICENSE, github.com/GlitchGLH; the VirusTotal link opens the report of
+  FalakSetup-2.0.0.exe (12.11 MB, no vendor flags it). Live `demo-en.gif`,
+  `social-preview.png` and `wheel-light.png` have the same SHA-256 as the local files.
+- About website set to https://glitchglh.github.io/Falak/ (`gh repo edit --homepage`; was
+  the releases/latest link). Description unchanged (owner: keep the meta description as it
+  is; it is the same text).
+- Untouched and checked after publishing: releases v2.0.0 (Latest) and v1.0.0 with their
+  three assets each, tags `v2.0.0` (`b188c7b`) and `v1.0.0` (`0b779a9`), branch
+  `old-upload` (`c47bb7a`).
+- Still the owner's to do: upload `docs/social-preview.png` in Settings -> General ->
+  Social preview (no API). The local preview servers were stopped (port 8765 free).
+
+### GitHub page improvements (owner's tasks 1-5, 2026-12-02) - published, see above
 Goal (owner): the GitHub page should attract more people and rank better (Google and GitHub
 search); the audience is international, so English comes first. No exe / Setup / zip
 rebuilt; releases v2.0.0 and v1.0.0 untouched. Commits (all local, not pushed):
@@ -547,10 +569,7 @@ rebuilt; releases v2.0.0 and v1.0.0 untouched. Commits (all local, not pushed):
   (FFmpeg `C:\Projects\tools\ffmpeg-9.0.2`). `TestSocialPreview` writes `$SOCIAL_OUT`.
   Move BOTH untracked test files out of the repo before any Falak.exe build
   (`vcs.modified`).
-- Publishing round (needs the owner's approval, nothing done yet): `git push origin main`
-  (plain, fast-forward); enable Pages (main, /docs); set the About website to
-  https://glitchglh.github.io/Falak/ (today it is the releases/latest link); upload the
-  social preview by hand.
+- Publishing round: done, see "Landing page published".
 
 ### 2.0.0 published (owner's explicit approval, 2026-11-16)
 - `git push origin main` (plain, no force): `a330a74..b5115b4`, fast-forward.
@@ -890,12 +909,12 @@ After a pin change: `go test -tags enginesnet -run TestEnginePins -v ./conv`.
 
 ### IN PROGRESS
 - **2.0.0 is published** (see "2.0.0 published"). The final files stay in `build/`.
-- GitHub page improvements (see "GitHub page improvements"): commits local, not pushed;
-  the English-only landing page waits for the publishing round.
+- The English-only landing page is published (see "Landing page published"); the social
+  preview image waits for the owner's manual upload.
 
 ### NEXT
-- The publishing round, after the owner's approval (push, Pages from main /docs, About
-  website, social preview upload). Version stays 2.0.0 until the owner says otherwise.
+- Owner: upload the social preview image. Changes to `docs/` now go live on the next push
+  to `main` (Pages rebuilds by itself). Version stays 2.0.0 until the owner says otherwise.
 
 ### Rejected by the owner (do not implement)
 - Proposal 3: on a manual start that is not the first run, open the tray menu or the How to
