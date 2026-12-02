@@ -506,8 +506,12 @@ rebuilt; releases v2.0.0 and v1.0.0 untouched. Commits (all local, not pushed):
   100 %, then shows the "Done" window ("Done" / "MP3 — 1 file(s)" · 100 %, the app's
   showDonePanel texts), closes, Holiday.mp3 appears next to the original. Known and accepted
   by the owner: in the app a FOREGROUND job's progress window just closes; "Done" shows only
-  for jobs finished in the background. The Arabic GIF uses only the app's existing Arabic
-  texts. Light-theme versions were rendered too (not used).
+  for jobs finished in the background. Light-theme versions were rendered too (not used).
+- **Owner's correction (2026-12-02): English demo GIF only.** Commit "2.0.0: demo GIF in the
+  English section only" deleted `docs/demo-ar.gif` and its block under `## فلك بالعربية`:
+  README's Arabic section is again byte-identical to `4a025fc`'s (checked with diff). Never
+  add an Arabic-interface GIF or anything else to README's Arabic section without the
+  owner's word. (The deleted GIF stays in the history of `88ab538`, about 1.5 MB.)
 - `ba873f7` "2.0.0: GitHub Pages landing page (draft)" (task 4): `docs/index.html` (one
   self-contained page, no scripts or outside resources), `docs/.nojekyll`,
   `docs/sitemap.xml`, `docs/icon-192.png` (from `res/icon-1024.png`, lanczos). Reuses the
@@ -518,8 +522,10 @@ rebuilt; releases v2.0.0 and v1.0.0 untouched. Commits (all local, not pushed):
   plus one pending slot, AR-1 "View on GitHub", now gone), the nav link to it,
   `og:locale:alternate ar_AR` and their CSS; the page has no Arabic letters. The same commit
   makes the demo GIF fit narrow screens (`width: 100%` with `max-width: 960px`; before, it
-  overflowed below 1000 px). `docs/demo-ar.gif` stays, used by the README's Arabic section.
-  JSON-LD `inLanguage` ["en", "ar"] kept: it describes the app, which is bilingual. SEO: title
+  overflowed below 1000 px). The correction commit above also set JSON-LD `inLanguage` to
+  "en" and dropped the footer's redundant `lang`/`dir`: the only `lang` on the page is
+  `<html lang="en">`, no RTL anywhere. The English meta description still says "in English
+  and Arabic" (the repository description; it describes the app). SEO: title
   "Falak — free file conversion wheel for Windows", meta description = the repository
   description, canonical `https://glitchglh.github.io/Falak/`, Open Graph + Twitter
   `summary_large_image` with `social-preview.png`, JSON-LD `SoftwareApplication`. No
@@ -534,7 +540,8 @@ rebuilt; releases v2.0.0 and v1.0.0 untouched. Commits (all local, not pushed):
   http://127.0.0.1:8765/ (opening the file directly works too, but a server matches Pages).
 - Renderer: `demo_windows_test.go` (repo root, build tag `windows && shots`, local and NOT
   committed, like `shots_windows_test.go`; it uses that file's helpers). `TestDemoFrames`
-  writes PNG frames to `$DEMO_OUT\<lang>-<theme>\` (`DEMO_LANGS`, `DEMO_THEMES`), 100 Hz
+  writes PNG frames to `$DEMO_OUT\<lang>-<theme>\` (`DEMO_LANGS`, default `en`;
+  `DEMO_THEMES`), 100 Hz
   animation steps, every 4th frame saved; GIF:
   `ffmpeg -framerate 25 -i f%04d.png -filter_complex "[0:v]split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" -loop 0 out.gif`
   (FFmpeg `C:\Projects\tools\ffmpeg-9.0.2`). `TestSocialPreview` writes `$SOCIAL_OUT`.

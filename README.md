@@ -192,10 +192,6 @@ MIT — see [LICENSE](LICENSE).
 
 ## فلك بالعربية
 
-<p>
-  <img src="docs/demo-ar.gif" width="100%" alt="Falak demo in Arabic: a video file is dragged, Shift opens the wheel, the file is dropped on MP3, and the progress window finishes">
-</p>
-
 صمّمه وأشرف عليه UncleGlitch، وبُني بمساعدة الذكاء الاصطناعي.
 
 **فلك** عجلة تحويل الملفات: اسحب ملفًا أو عدة ملفات، اضغط **Shift** أثناء
