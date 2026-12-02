@@ -1385,6 +1385,27 @@ light+dark pair cropped from that sheet and joined side by side (PIL, in-session
   part of the gate).
 - **Deferred by the owner (2026-11-09):** portable downgrade and `wmQuitUpdate` closing Falak
   (see "Known and deferred" in the Current state section). Do not fix without the owner.
+- **Trim findings (2026-12-02; owner's decision: do NOT fix now, come back only if the owner
+  sees the problem again).** The owner reported that a Trim result did not match the
+  selection, then could no longer reproduce it. Measured frame by frame (a temporary test,
+  deleted): real `conv.TrimVideo` runs on a copy of the owner's NVIDIA recording
+  (2560x1440, 60 fps, timestamps jittering 16.1-17.1 ms, key frame every 0.5 s), on that
+  recording after Crop (the owner's workflow in falak.log, 2026-11-25), and on test videos
+  whose frames carry their number as 16 bars (CFR 60, jittered VFR 60, x264 B-frames).
+  The cut matches what the window shows under the handles within ONE frame; the RTL strip
+  mapping and the signed mouse coordinates are right. Two small real defects:
+  1. **Up to one frame off at the ends.** `Start`/`End` are not snapped to frames.
+     `trimMoveTo` shows frame `round(t*fps)` for the start (and `round(End*fps)-1` for the
+     end), while FFmpeg's input `-ss start` keeps the first frame with pts >= start and
+     `-t (end-start)` can keep the frame AT `end`. So when a handle sits between two frames
+     the window may show a frame the output lacks (start) or the output may hold one extra
+     frame (end); about 17 ms at 60 fps. Fix idea: snap both handles to frame times and
+     cut by those exact times.
+  2. **Repeated frames with variable-frame-rate recordings** (e.g. NVIDIA DVR). The MP4
+     output is written at a constant rate (FFmpeg's default `-fps_mode` for MP4), so a
+     jittered source gets 1-3 repeated frames per 2 s (and a start between frames adds one
+     repeated first frame). Fix idea: `-fps_mode passthrough` to keep the source timing.
+  Split (`conv` split cut) uses the same kind of cut and was not measured.
 
 ## 10. First message for the new model (copy-paste into the new session)
 > You are taking over Falak 1.0.0 from a previous session. Read CLAUDE_HANDOVER.md at the
