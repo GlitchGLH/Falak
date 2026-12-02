@@ -6,6 +6,8 @@ Designed and directed by UncleGlitch, built with AI assistance.
 while dragging, and drop it on the format you want — a new file is saved next
 to the original, which is never changed.
 
+A free Windows alternative inspired by Tangerine for macOS. Falak is not affiliated with Leap Studio.
+
 By UncleGlitch (GitHub: @GlitchGLH)
 
 [Download the latest release](https://github.com/GlitchGLH/Falak/releases/latest)
