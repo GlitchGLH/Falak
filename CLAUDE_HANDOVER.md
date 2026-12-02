@@ -484,7 +484,66 @@ updated once, before publishing.
   Proposed English: "... and archives (ZIP, 7Z, RAR, TAR, GZIP; a ZIP, RAR or 7Z that holds
   only images converts to PDF)." Waiting for the owner's Arabic.
 
-### 2.0.0 published (owner's explicit approval, 2026-11-16) - CURRENT
+### GitHub page improvements (owner's tasks 1-5, 2026-12-02) - CURRENT, NOT PUSHED
+Goal (owner): the GitHub page should attract more people and rank better (Google and GitHub
+search); the audience is international, so English comes first. No exe / Setup / zip
+rebuilt; releases v2.0.0 and v1.0.0 untouched. Commits (all local, not pushed):
+- `9dddf78` "2.0.0: README mentions the Tangerine inspiration" (task 5): one English line
+  under the top description, owner's exact text: "A free Windows alternative inspired by
+  Tangerine for macOS. Falak is not affiliated with Leap Studio." No Arabic version (owner's
+  decision). Never use Tangerine's logo, screenshots or texts, never call Falak "Tangerine
+  for Windows".
+- `2d3bf9f` "2.0.0: social preview image" (task 2): `docs/social-preview.png`, 1280x640,
+  195 KB, dark theme: icon, "Falak", the README line "Falak is a file conversion wheel.",
+  the real format wheel with MP3 lifted. NOT set on GitHub yet: GitHub has no API for it,
+  the owner uploads it in Settings -> General -> Social preview -> Edit -> Upload an image.
+- `88ab538` "2.0.0: demo GIF at the top of README" (task 1, owner reviewed and approved the
+  GIFs before the commit): `docs/demo-en.gif` (1.53 MB) and `docs/demo-ar.gif` (1.57 MB),
+  960x624, 25 fps, 8.6 s, looping, dark theme, first thing under `# Falak` and under
+  `## فلك بالعربية`, English alt text. Story: Holiday.mp4 dragged off a made-up desktop,
+  Shift (key cap drawn bottom-left) opens the wheel (real entrance), the pointer rests on MP3
+  (segment lifts), drop, the wheel closes fast, the progress window pops up and runs to
+  100 %, then shows the "Done" window ("Done" / "MP3 — 1 file(s)" · 100 %, the app's
+  showDonePanel texts), closes, Holiday.mp3 appears next to the original. Known and accepted
+  by the owner: in the app a FOREGROUND job's progress window just closes; "Done" shows only
+  for jobs finished in the background. The Arabic GIF uses only the app's existing Arabic
+  texts. Light-theme versions were rendered too (not used).
+- `ba873f7` "2.0.0: GitHub Pages landing page (draft)" (task 4): `docs/index.html` (one
+  self-contained page, no scripts or outside resources; English, then Arabic in
+  `<div id="ar" lang="ar" dir="rtl">`), `docs/.nojekyll`, `docs/sitemap.xml`,
+  `docs/icon-192.png` (from `res/icon-1024.png`, lanczos). Reuses the README text word for
+  word (a script checked all 50 Arabic blocks against README.md: 0 new) and the `docs/`
+  screenshots through `<picture>` (light or dark by `prefers-color-scheme`). SEO: title
+  "Falak — free file conversion wheel for Windows", meta description = the repository
+  description, canonical `https://glitchglh.github.io/Falak/`, Open Graph + Twitter
+  `summary_large_image` with `social-preview.png`, JSON-LD `SoftwareApplication`. No
+  robots.txt (a project site's robots.txt is ignored; only the host root counts).
+  **Waiting for the owner's Arabic**: AR-1, the "View on GitHub" button in the Arabic hero
+  (`class="pending" data-ar-pending="AR-1"`, dashed orange outline, shows English for now).
+  When it arrives: put the Arabic in, drop `pending`, `lang="en" dir="ltr"` and the
+  `.pending` CSS rule.
+- Pages source chosen: "Deploy from a branch", `main`, folder `/docs`. The README keeps its
+  `docs/...` image paths; the page uses the same files relatively; no workflow needed.
+- Topics (task 3, applied on GitHub with the owner's approval, the only push-like change):
+  the repo had 16 topics (not 7 as the owner thought); kept all, added `heic`,
+  `tangerine-alternative`, `windows-11` (the others in the owner's list were there already).
+  Now 19 of GitHub's 20.
+- Preview locally: `py -m http.server 8765 --bind 127.0.0.1 --directory docs`, then
+  http://127.0.0.1:8765/ (opening the file directly works too, but a server matches Pages).
+- Renderer: `demo_windows_test.go` (repo root, build tag `windows && shots`, local and NOT
+  committed, like `shots_windows_test.go`; it uses that file's helpers). `TestDemoFrames`
+  writes PNG frames to `$DEMO_OUT\<lang>-<theme>\` (`DEMO_LANGS`, `DEMO_THEMES`), 100 Hz
+  animation steps, every 4th frame saved; GIF:
+  `ffmpeg -framerate 25 -i f%04d.png -filter_complex "[0:v]split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" -loop 0 out.gif`
+  (FFmpeg `C:\Projects\tools\ffmpeg-9.0.2`). `TestSocialPreview` writes `$SOCIAL_OUT`.
+  Move BOTH untracked test files out of the repo before any Falak.exe build
+  (`vcs.modified`).
+- Publishing round (needs the owner's approval, nothing done yet): `git push origin main`
+  (plain, fast-forward); enable Pages (main, /docs); set the About website to
+  https://glitchglh.github.io/Falak/ (today it is the releases/latest link); upload the
+  social preview by hand.
+
+### 2.0.0 published (owner's explicit approval, 2026-11-16)
 - `git push origin main` (plain, no force): `a330a74..b5115b4`, fast-forward.
 - Annotated tag `v2.0.0` (not GPG-signed; tag object `b188c7b`, message "Falak 2.0.0") ->
   `b5115b4` "2.0.0: handover records the tested and scanned 2.0.0 release", pushed alone.
@@ -821,10 +880,13 @@ After a pin change: `go test -tags enginesnet -run TestEnginePins -v ./conv`.
   `961a735` (hashes above).
 
 ### IN PROGRESS
-- Nothing. **2.0.0 is published** (see "2.0.0 published"). The final files stay in `build/`.
+- **2.0.0 is published** (see "2.0.0 published"). The final files stay in `build/`.
+- GitHub page improvements (see "GitHub page improvements"): 4 commits local, not pushed;
+  the landing page waits for the owner's Arabic (AR-1) and the publishing round.
 
 ### NEXT
-- Nothing planned. Version stays 2.0.0 until the owner says otherwise.
+- Owner's Arabic for AR-1, then the publishing round (push, Pages from main /docs, About
+  website, social preview upload). Version stays 2.0.0 until the owner says otherwise.
 
 ### Rejected by the owner (do not implement)
 - Proposal 3: on a manual start that is not the first run, open the tray menu or the How to
@@ -889,6 +951,8 @@ After a pin change: `go test -tags enginesnet -run TestEnginePins -v ./conv`.
   `Holiday.mp4` / 48.3 MB:
   `go test -tags "shots wasm2go nodynamic" -run TestShots -count=1 .`
   The file is local and not committed (owner's decision); the PNGs it made are in `docs/`.
+- README demo GIFs and social preview: `demo_windows_test.go` (same tags, local, not
+  committed), see "GitHub page improvements".
 
 ### Mistakes and dead ends (do not repeat)
 - The Write tool turns `\uXXXX` escapes for invisible characters (BOM, RLM ...) into the
