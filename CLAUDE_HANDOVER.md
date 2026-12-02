@@ -509,19 +509,21 @@ rebuilt; releases v2.0.0 and v1.0.0 untouched. Commits (all local, not pushed):
   for jobs finished in the background. The Arabic GIF uses only the app's existing Arabic
   texts. Light-theme versions were rendered too (not used).
 - `ba873f7` "2.0.0: GitHub Pages landing page (draft)" (task 4): `docs/index.html` (one
-  self-contained page, no scripts or outside resources; English, then Arabic in
-  `<div id="ar" lang="ar" dir="rtl">`), `docs/.nojekyll`, `docs/sitemap.xml`,
-  `docs/icon-192.png` (from `res/icon-1024.png`, lanczos). Reuses the README text word for
-  word (a script checked all 50 Arabic blocks against README.md: 0 new) and the `docs/`
-  screenshots through `<picture>` (light or dark by `prefers-color-scheme`). SEO: title
+  self-contained page, no scripts or outside resources), `docs/.nojekyll`,
+  `docs/sitemap.xml`, `docs/icon-192.png` (from `res/icon-1024.png`, lanczos). Reuses the
+  README's English text word for word and the `docs/` screenshots through `<picture>`
+  (light or dark by `prefers-color-scheme`).
+- **Owner's decision (2026-12-02): the landing page is ENGLISH ONLY.** Commit "2.0.0:
+  landing page in English only" removed the Arabic part (it was README's approved Arabic
+  plus one pending slot, AR-1 "View on GitHub", now gone), the nav link to it,
+  `og:locale:alternate ar_AR` and their CSS; the page has no Arabic letters. The same commit
+  makes the demo GIF fit narrow screens (`width: 100%` with `max-width: 960px`; before, it
+  overflowed below 1000 px). `docs/demo-ar.gif` stays, used by the README's Arabic section.
+  JSON-LD `inLanguage` ["en", "ar"] kept: it describes the app, which is bilingual. SEO: title
   "Falak — free file conversion wheel for Windows", meta description = the repository
   description, canonical `https://glitchglh.github.io/Falak/`, Open Graph + Twitter
   `summary_large_image` with `social-preview.png`, JSON-LD `SoftwareApplication`. No
   robots.txt (a project site's robots.txt is ignored; only the host root counts).
-  **Waiting for the owner's Arabic**: AR-1, the "View on GitHub" button in the Arabic hero
-  (`class="pending" data-ar-pending="AR-1"`, dashed orange outline, shows English for now).
-  When it arrives: put the Arabic in, drop `pending`, `lang="en" dir="ltr"` and the
-  `.pending` CSS rule.
 - Pages source chosen: "Deploy from a branch", `main`, folder `/docs`. The README keeps its
   `docs/...` image paths; the page uses the same files relatively; no workflow needed.
 - Topics (task 3, applied on GitHub with the owner's approval, the only push-like change):
@@ -881,11 +883,11 @@ After a pin change: `go test -tags enginesnet -run TestEnginePins -v ./conv`.
 
 ### IN PROGRESS
 - **2.0.0 is published** (see "2.0.0 published"). The final files stay in `build/`.
-- GitHub page improvements (see "GitHub page improvements"): 4 commits local, not pushed;
-  the landing page waits for the owner's Arabic (AR-1) and the publishing round.
+- GitHub page improvements (see "GitHub page improvements"): commits local, not pushed;
+  the English-only landing page waits for the publishing round.
 
 ### NEXT
-- Owner's Arabic for AR-1, then the publishing round (push, Pages from main /docs, About
+- The publishing round, after the owner's approval (push, Pages from main /docs, About
   website, social preview upload). Version stays 2.0.0 until the owner says otherwise.
 
 ### Rejected by the owner (do not implement)
