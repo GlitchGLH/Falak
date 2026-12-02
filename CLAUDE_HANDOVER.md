@@ -484,7 +484,54 @@ updated once, before publishing.
   Proposed English: "... and archives (ZIP, 7Z, RAR, TAR, GZIP; a ZIP, RAR or 7Z that holds
   only images converts to PDF)." Waiting for the owner's Arabic.
 
-### Landing page published (owner's explicit approval, 2026-12-02) - CURRENT
+### winget submission (owner's explicit approval, 2026-12-02) - CURRENT, IN REVIEW
+- Pull request: https://github.com/microsoft/winget-pkgs/pull/494955 "New package:
+  UncleGlitch.Falak version 2.0.0", from the fork `GlitchGLH/winget-pkgs` (created with
+  `gh repo fork --default-branch-only`, its master synced to upstream `1f4b2cb`), branch
+  `UncleGlitch.Falak-2.0.0`, ONE commit `8a16888` adding only
+  `manifests/u/UncleGlitch/Falak/2.0.0/` (3 files, byte-identical to the local copies).
+  PR body = the repository's template, filled honestly: CLA and "tested with
+  `winget install --manifest`" left unchecked (see below).
+- **Owner to do: the CLA.** The owner posts `@microsoft-github-policy-service agree` on the
+  PR when the bot asks; never post it for the owner. The bot asked within a minute
+  (label `Needs-CLA`: "This PR cannot be merged until you sign the CLA"). At the handover
+  commit the validation pipeline was running: "01. Pull Request Validation" in progress,
+  "02. Manifest Validation" to "10. Validation Completed" and `license/cla` queued.
+- Manifests (kept OUTSIDE the repo): `C:\Projects\winget-falak\manifests\u\UncleGlitch\Falak\2.0.0\`
+  (`UncleGlitch.Falak.yaml`, `.installer.yaml`, `.locale.en-US.yaml`), ManifestVersion
+  1.28.0 (what new winget-pkgs submissions use), `winget validate` OK. PackageIdentifier
+  `UncleGlitch.Falak` (owner approved; the identifier's publisher matches the ARP
+  Publisher). Moniker `falak`. Installer: nullsoft, Scope user, x64, ProductCode `Falak`,
+  ReleaseDate 2026-11-15, DefaultInstallLocation `%LocalAppData%\Programs\Falak`,
+  InstallerSha256 `9D5CF981...DF36`. Locale: the owner's exact ShortDescription "Free
+  drag-and-drop file converter wheel for Windows: images, PDF, video, audio, subtitles
+  and archives." (single-quoted in YAML only because of the ": "), Description = README's
+  first paragraph + "Everything happens on your computer." + the owner's paragraph "Hold
+  Shift while dragging ... downloaded once, on first use."; 16 tags = the repository
+  topics minus `windows`, `windows-app`, `windows-11` (schema limit 16; owner agreed);
+  homepage https://glitchglh.github.io/Falak/, ReleaseNotesUrl = the v2.0.0 release.
+- Name check before writing: no package, moniker, tag or PR named Falak in winget, no
+  `manifests/u/UncleGlitch` or `g/GlitchGLH` folder.
+- Verified installer facts (published FalakSetup-2.0.0.exe, SHA-256 `9d5cf981...df36` =
+  `build/`): NSIS v3.13, not signed; `RequestExecutionLevel user`, no UAC; `/S` silent,
+  `/D=` folder (not tested); uninstall `"...\Uninstall.exe" /S` (= QuietUninstallString)
+  keeps `HKCU\Software\Falak` (`MessageBox /SD IDYES`); ARP key
+  `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Falak`: DisplayName `Falak`,
+  Publisher `UncleGlitch`, DisplayVersion `2.0.0`, URLInfoAbout, NoModify/NoRepair 1,
+  EstimatedSize 0 (small installer bug: `GetSize` gives 0; harmless, not fixed). A silent
+  install always turns "start with Windows" ON (the option's default), makes no desktop
+  shortcut and does not start Falak; uninstall deletes `%LOCALAPPDATA%\Falak` (engines, log).
+- Real test on the owner's machine (owner approved): silent install over 2.0.0 (exit 0,
+  7 s), silent uninstall (1.2 s; settings kept, everything else removed), silent install
+  again (exit 0, 2 s). `%LOCALAPPDATA%\Falak` (16 files, 242 MB) was backed up and restored
+  byte-identical; the settings export was identical before and after; Falak restarted (the
+  owner approved the helper's UAC). `winget install --manifest` NOT tested: the admin
+  setting LocalManifestFiles is off and stays off (owner's decision).
+- Next: the owner's CLA comment, then the bots' validation and a moderator; once merged,
+  `winget install UncleGlitch.Falak` works after the index refreshes. A future Falak
+  version needs a new manifest folder (`.../Falak/<version>/`) and a new PR.
+
+### Landing page published (owner's explicit approval, 2026-12-02)
 - `git push origin main` (plain, no force): `4a025fc..ee8644b`, fast-forward, the 7 commits
   of "GitHub page improvements" below.
 - GitHub Pages enabled with the API (`POST repos/GlitchGLH/Falak/pages`, build type legacy,
@@ -911,9 +958,11 @@ After a pin change: `go test -tags enginesnet -run TestEnginePins -v ./conv`.
 - **2.0.0 is published** (see "2.0.0 published"). The final files stay in `build/`.
 - The English-only landing page is published (see "Landing page published"); the social
   preview image waits for the owner's manual upload.
+- winget: PR https://github.com/microsoft/winget-pkgs/pull/494955 is in review (see
+  "winget submission"); it waits for the owner's CLA comment.
 
 ### NEXT
-- Owner: upload the social preview image. Changes to `docs/` now go live on the next push
+- Owner: post the CLA agreement on the winget PR; upload the social preview image. Changes to `docs/` now go live on the next push
   to `main` (Pages rebuilds by itself). Version stays 2.0.0 until the owner says otherwise.
 
 ### Rejected by the owner (do not implement)
